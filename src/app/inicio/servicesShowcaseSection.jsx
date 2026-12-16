@@ -34,9 +34,10 @@ const cards = [
   },
 ];
 
-const financeParagraphs = [
-  "Serviço de análise das contas e resultados de sua empresa, para identificar riscos e orientar soluções.",
-  "Garanta um futuro mais seguro para sua empresa. Consulte!",
+const financeItems = [
+  "Organização financeira",
+  "Análise de resultados",
+  "Identificação de riscos",
 ];
 
 const cardShell =
@@ -71,11 +72,19 @@ const FinanceCard = () => {
       </div>
 
       <div className="flex shrink-0 flex-col justify-center gap-2 bg-[#E6E6E6] px-5 py-4 text-center sm:py-5 md:py-6">
-        {financeParagraphs.map((item) => (
-          <p key={item} className={`mx-auto w-full max-w-sm ${cardBodyText}`}>
-            {item}
-          </p>
-        ))}
+        <p className={`mx-auto w-full max-w-sm font-semibold ${cardBodyText}`}>
+          Serviço de Assessoria
+        </p>
+        <ul
+          className={`mx-auto w-full max-w-sm list-disc space-y-1 pl-5 text-left ${cardBodyText}`}
+        >
+          {financeItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className={`mx-auto w-full max-w-sm ${cardBodyText}`}>
+          Consulte para saber mais sobre este serviço!
+        </p>
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-hidden bg-[#E6E6E6]">

@@ -75,6 +75,7 @@ export const diferenciais = [
     pergunta: "Tem algo na minha empresa que chame a atenção do Fisco?",
     nome: "Prevenção do Risco de Fiscalização",
     linhas: ["Prevenção", "do Risco de", "Fiscalização"],
+    curta: ["Algo chama a", "atenção do Fisco?"],
     resposta:
       "Apresentamos um relatório com as irregularidades da sua empresa que podem chamar a atenção da fiscalização.",
     mensagem:
@@ -85,6 +86,7 @@ export const diferenciais = [
     pergunta: "Para onde está indo o dinheiro da empresa?",
     nome: "Acompanhamento Financeiro",
     linhas: ["Acompanhamento", "Financeiro"],
+    curta: ["Para onde vai", "o dinheiro?"],
     resposta:
       "Assessoria para organizar o financeiro, analisar os resultados e identificar riscos.",
     mensagem:
@@ -95,6 +97,7 @@ export const diferenciais = [
     pergunta: "Estou no regime tributário certo?",
     nome: "Planejamento Tributário",
     linhas: ["Planejamento", "Tributário"],
+    curta: ["Estou no", "regime certo?"],
     resposta:
       "Analisamos os regimes tributários para indicar o mais adequado à sua empresa, dentro da lei.",
     mensagem:

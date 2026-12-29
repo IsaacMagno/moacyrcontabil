@@ -345,7 +345,8 @@
 
 .mg-diferenciais-dica {
   margin-top: 8px;
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.35;
 }
 
 .mg-cena {
@@ -398,8 +399,8 @@
 }
 
 .mg-peca[data-peca="regime"] {
-  --fundo: #5b5b58;
-  --cor: #fff;
+  --fundo: var(--amarelo);
+  --cor: var(--grafite);
   --x: calc(50% - var(--d) * 0.23);
   --y: calc(50% + var(--d) * 0.575);
 }
@@ -414,7 +415,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  font-size: max(14px, calc(var(--d) * 0.084));
+  font-size: calc(var(--d) * 0.071);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -423,8 +424,16 @@
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.mg-peca-nome > span {
+.mg-peca-nome span {
   display: block;
+}
+
+.mg-peca-curta {
+  margin-top: 0.5em;
+  font-size: max(16px, calc(var(--d) * 0.046));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 /* No quadrado girado, o canto inferior direito é a ponta de baixo */
@@ -554,6 +563,11 @@
   --y: calc(100% - var(--d-menor) / 2);
 }
 
+.mg-cena > input:not(#os-tres):checked ~ .mg-peca .mg-peca-nome {
+  font-size: max(14px, calc(var(--d) * 0.082));
+}
+
+.mg-cena > input:not(#os-tres):checked ~ .mg-peca .mg-peca-curta,
 .mg-cena > input:not(#os-tres):checked ~ .mg-peca .mg-peca-lente {
   display: none;
 }
@@ -1116,7 +1130,7 @@
   }
 
   .mg-diferenciais-dica {
-    font-size: 21px;
+    font-size: 24px;
   }
 
   .mg-cena {

@@ -17,9 +17,7 @@ const Diferenciais = () => (
       <h2 id="titulo-diferenciais" className="mg-h2">
         Nossos diferenciais
       </h2>
-      <p className="mg-diferenciais-dica">
-        Toque em um losango e veja a pergunta.
-      </p>
+      <p className="mg-diferenciais-dica">Qual destas dúvidas é a sua?</p>
     </div>
 
     <div
@@ -45,13 +43,18 @@ const Diferenciais = () => (
       ))}
 
       {diferenciais.map(
-        ({ id, pergunta, nome, linhas, resposta, mensagem }) => (
+        ({ id, pergunta, nome, linhas, curta, resposta, mensagem }) => (
           <article key={id} className="mg-peca" data-peca={id}>
             <label className="mg-peca-capa" htmlFor={id}>
               <span className="mg-peca-nome">
                 {linhas.map((linha) => (
                   <span key={linha}>{linha} </span>
                 ))}
+                <span className="mg-peca-curta">
+                  {curta.map((linha) => (
+                    <span key={linha}>{linha} </span>
+                  ))}
+                </span>
               </span>
               <span className="mg-peca-lente" aria-hidden="true">
                 <span>?</span>

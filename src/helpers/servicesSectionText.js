@@ -27,7 +27,6 @@ export const serviceSectionText = [
   {
     title: "Área Comercial",
     list: [
-      "Criticas e Sugestões",
       "Imposto de Renda",
       "Parcelamentos",
       "Planejamento tributário",
@@ -38,32 +37,7 @@ export const serviceSectionText = [
     title: "Área Trabalhista",
     list: [
       "Contratos de experiência",
-      "Dessídios",
-      "Férias",
-      "FGTS",
-      "Fiscalização",
-      "Folha de Pagamento",
-      "Homologações",
-      "INSS",
-      "IRRF",
-    ],
-  },
-];
-
-export const serviceSectionText2 = [
-  {
-    "Área Comercial": [
-      "Criticas e Sugestões",
-      "Imposto de Renda",
-      "Parcelamentos",
-      "Planejamento tributário",
-      "Abertura e encerramento de empresas",
-    ],
-  },
-  {
-    "Área Trabalhista": [
-      "Contratos de experiência",
-      "Dessídios",
+      "Dissídios",
       "Férias",
       "FGTS",
       "Fiscalização",

@@ -21,6 +21,7 @@ export const EmailTemplate = ({
   message,
   agree,
   emailType,
+  address,
   city,
   maritalStatus,
   age,
@@ -42,7 +43,7 @@ export const EmailTemplate = ({
             <p>Nome: {name}</p>
             <p>Contato: {phone}</p>
             {message && <p>Mensagem: {message}</p>}
-            <p>Aceitou termos: {agree ? "Sim" : "Não"}</p>
+            <p>Aceitou receber e-mails: {agree ? "Sim" : "Não"}</p>
           </Container>
         </Body>
       </Html>
@@ -58,10 +59,11 @@ export const EmailTemplate = ({
             <p>Email: {email}</p>
             <p>Nome: {name}</p>
             <p>Contato: {phone}</p>
+            {address && <p>Endereço: {address}</p>}
             <p>Cidade: {city}</p>
-            <p>Estado Civil: {maritalStatus}</p>
-            <p>Idade: {age}</p>
-            <p>Número de filhos: {numberChildren}</p>
+            {maritalStatus && <p>Estado Civil: {maritalStatus}</p>}
+            {age && <p>Idade: {age}</p>}
+            {numberChildren && <p>Número de filhos: {numberChildren}</p>}
             <p>Formação Técnica: {technicalFormation}</p>
             <p>Formação Superior: {higherEducation}</p>
             <p>Comentário de suas práticas: {practicesComment}</p>

@@ -1,30 +1,31 @@
-import HeroSection from "./heroSection";
-import MainSection from "./mainSection";
-import ServicesShowcaseSection from "./servicesShowcaseSection";
-import ContactDoubtSection from "../contato/contactDoubtSection";
-import LocationSection from "../contato/locationSection";
-import InfoSection from "../../components/layout/infoSection";
 import BoletinsSection from "./boletinsSection";
+import Clientes from "@/components/site/Clientes";
+import Contato from "@/components/site/Contato";
+import Perguntas from "@/components/site/Perguntas";
+import Servicos from "@/components/site/Servicos";
+import Topo from "@/components/site/Topo";
 import { metadataInicial } from "@/helpers/metadata";
 
 export const metadata = metadataInicial;
 
-export const dynamic = "force-dynamic";
+/** Página pronta no servidor, para abrir rápido. */
+export const revalidate = 3600;
 
 export default function Inicio() {
   return (
-    <div>
-      <HeroSection />
-      <MainSection>
+    <>
+      <div className="mg">
+        <Topo />
+        <Perguntas />
+        <Servicos />
+      </div>
+      <div className="site-wrap">
         <BoletinsSection />
-        <ServicesShowcaseSection />
-        <InfoSection />
-      </MainSection>
-
-      <section id="contato" className="scroll-mt-24">
-        <ContactDoubtSection />
-        <LocationSection />
-      </section>
-    </div>
+      </div>
+      <div className="mg">
+        <Clientes />
+        <Contato />
+      </div>
+    </>
   );
 }

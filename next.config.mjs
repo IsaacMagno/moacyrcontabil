@@ -19,6 +19,12 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Prévias da Vercel ficam fora do Google; o domínio próprio não muda.
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<previa>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/api/:path*",
         headers: [
           { key: "Access-Control-Allow-Credentials", value: "true" },

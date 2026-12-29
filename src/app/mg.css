@@ -77,10 +77,11 @@
   gap: 10px;
   padding: 12px 26px 12px 20px;
   background: linear-gradient(
-    -45deg,
-    transparent var(--corte),
-    var(--fundo) calc(var(--corte) + 0.5px)
-  );
+      -45deg,
+      transparent var(--corte),
+      var(--fundo) calc(var(--corte) + 0.5px)
+    )
+    no-repeat;
   color: var(--cor);
   font-size: 18px;
   font-weight: 600;
@@ -329,57 +330,159 @@
   }
 }
 
-/* As três perguntas */
+/*
+ * Os três diferenciais. Cada peça é um quadrado girado 45 graus: --d é a
+ * diagonal do losango. Escolhida, a peça desgira e vira a folha.
+ */
 
-.mg-perguntas {
-  background: var(--papel);
+.mg-diferenciais {
+  overflow: hidden;
+  overflow: clip;
+  padding-block: 48px 56px;
+  background: var(--grafite);
+  color: #fff;
 }
 
-.mg-sobre {
-  margin-bottom: 8px;
+.mg-diferenciais-dica {
+  margin-top: 8px;
   font-size: 18px;
-  font-weight: 600;
 }
 
-.mg-perguntas-lista {
-  margin-top: 28px;
-  border-top: 2px solid var(--grafite);
-}
-
-.mg-perguntas-lista > details {
-  border-bottom: 2px solid var(--grafite);
+.mg-cena {
+  --d: clamp(262px, 82vw, 360px);
+  --d-menor: clamp(160px, 50vw, 220px);
+  --folha-l: min(100% - 32px, 480px);
+  --folha-a: 560px;
+  --alto: calc(var(--folha-a) + var(--d-menor) + 14px);
+  position: relative;
+  max-width: 1184px;
+  height: var(--alto);
+  margin: 20px auto 0;
   scroll-margin-top: 16px;
 }
 
-.mg-perguntas-lista summary {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 16px;
-  align-items: start;
-  padding-block: 20px;
-  list-style: none;
+.mg-cena > input {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.mg-peca {
+  --lado: calc(var(--d) * 0.7071);
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--lado);
+  height: var(--lado);
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--cor);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mg-peca[data-peca="fiscalizacao"] {
+  --fundo: var(--amarelo);
+  --cor: var(--grafite);
+  --x: calc(50% - var(--d) * 0.23);
+  --y: calc(50% - var(--d) * 0.575);
+}
+
+.mg-peca[data-peca="financeiro"] {
+  --fundo: #fff;
+  --cor: var(--grafite);
+  --x: calc(50% + var(--d) * 0.23);
+  --y: 50%;
+}
+
+.mg-peca[data-peca="regime"] {
+  --fundo: #5b5b58;
+  --cor: #fff;
+  --x: calc(50% - var(--d) * 0.23);
+  --y: calc(50% + var(--d) * 0.575);
+}
+
+.mg-peca-capa {
+  position: absolute;
+  inset: 0;
   cursor: pointer;
 }
 
-.mg-perguntas-lista h3 {
-  font-size: 26px;
+.mg-peca-nome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: max(14px, calc(var(--d) * 0.084));
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.mg-peca-nome > span {
+  display: block;
+}
+
+/* No quadrado girado, o canto inferior direito é a ponta de baixo */
+.mg-peca-lente {
+  --t: calc(var(--d) * 0.1);
+  position: absolute;
+  right: calc(var(--d) * 0.09);
+  bottom: calc(var(--d) * 0.09);
+  display: grid;
+  width: var(--t);
+  height: var(--t);
+  place-items: center;
+  background: var(--grafite);
+  color: var(--amarelo);
+  font-size: calc(var(--d) * 0.075);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mg-peca-lente > span {
+  transform: rotate(-45deg);
+}
+
+.mg-peca-capa:hover .mg-peca-lente {
+  background: #000;
+}
+
+/* A folha */
+
+.mg-folha {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 20px;
+  /* O canto cortado deixa ver a cor da peça por baixo */
+  background: linear-gradient(-135deg, transparent 52px, #fff 52.5px) no-repeat;
+  color: var(--grafite);
+  visibility: hidden;
+}
+
+.mg-folha h3 {
+  padding-right: 48px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
-.mg-pino {
-  width: 18px;
-  height: 18px;
-  margin: 7px 2px 0;
-  border: 3px solid var(--grafite);
-  transform: rotate(45deg);
-  transition: background-color 0.25s;
-}
-
-.mg-perguntas-lista summary:hover .mg-pino,
-.mg-perguntas-lista [open] > summary .mg-pino {
-  background: var(--amarelo);
+.mg-folha-pergunta {
+  margin-top: 14px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 .mg-marca {
@@ -389,74 +492,153 @@
     0 88%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: background-size 0.4s cubic-bezier(0.3, 0, 0.15, 1);
-}
-
-.mg-perguntas-lista [open] .mg-marca {
-  background-size: 100% 88%;
-}
-
-/* A resposta é uma folha de relatório com o canto dobrado */
-
-.mg-folha {
-  --dobra: 34px;
-  position: relative;
-  display: grid;
-  gap: 22px;
-  margin-bottom: 28px;
-  padding: 24px 20px;
-  background: linear-gradient(
-    -135deg,
-    transparent calc(var(--dobra) * 0.707),
-    #fff calc(var(--dobra) * 0.707 + 0.5px)
-  );
-  filter: drop-shadow(0 6px 14px rgb(50 50 49 / 0.14));
-}
-
-.mg-folha::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--dobra);
-  height: var(--dobra);
-  background: linear-gradient(45deg, var(--linha) 50%, transparent 50%);
-  content: "";
-}
-
-.mg-folha h4 {
-  padding-right: 32px;
-  font-weight: 600;
 }
 
 .mg-folha-resposta {
-  margin-top: 8px;
-  font-size: 20px;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.38;
+}
+
+.mg-folha-mensagem {
+  margin-block: 14px 18px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--linha);
+  color: var(--texto);
   line-height: 1.4;
 }
 
-.mg-folha-acao p {
-  color: var(--texto);
+.mg-folha .mg-botao {
+  margin-top: auto;
 }
 
-.mg-folha-acao q {
-  display: block;
-  margin-top: 4px;
-  color: var(--grafite);
+.mg-folha-fechar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  cursor: pointer;
 }
 
-.mg-folha-acao .mg-botao {
-  margin-top: 18px;
+.mg-folha-fechar svg {
+  width: 44px;
+  height: 44px;
+  fill: var(--grafite);
+  stroke: #fff;
+}
+
+.mg-folha-fechar path:first-child {
+  stroke: none;
+}
+
+.mg-folha-fechar path:last-child {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.mg-so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Uma escolhida: ela vira a folha e as outras duas encolhem */
+
+.mg-cena > input:not(#os-tres):checked ~ .mg-peca {
+  --d: var(--d-menor);
+  --y: calc(100% - var(--d-menor) / 2);
+}
+
+.mg-cena > input:not(#os-tres):checked ~ .mg-peca .mg-peca-lente {
+  display: none;
+}
+
+#fiscalizacao:checked ~ [data-peca="financeiro"],
+#financeiro:checked ~ [data-peca="fiscalizacao"],
+#regime:checked ~ [data-peca="fiscalizacao"] {
+  --x: calc(50% - var(--d-menor) * 0.51);
+}
+
+#fiscalizacao:checked ~ [data-peca="regime"],
+#financeiro:checked ~ [data-peca="regime"],
+#regime:checked ~ [data-peca="financeiro"] {
+  --x: calc(50% + var(--d-menor) * 0.51);
+}
+
+.mg-cena > #fiscalizacao:checked ~ .mg-peca[data-peca="fiscalizacao"],
+.mg-cena > #financeiro:checked ~ .mg-peca[data-peca="financeiro"],
+.mg-cena > #regime:checked ~ .mg-peca[data-peca="regime"] {
+  --x: 50%;
+  --y: calc(var(--folha-a) / 2);
+  --fundo: var(--amarelo);
+  z-index: 1;
+  width: var(--folha-l);
+  height: var(--folha-a);
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+#fiscalizacao:checked ~ [data-peca="fiscalizacao"] .mg-peca-capa,
+#financeiro:checked ~ [data-peca="financeiro"] .mg-peca-capa,
+#regime:checked ~ [data-peca="regime"] .mg-peca-capa {
+  visibility: hidden;
+}
+
+#fiscalizacao:checked ~ [data-peca="fiscalizacao"] .mg-folha,
+#financeiro:checked ~ [data-peca="financeiro"] .mg-folha,
+#regime:checked ~ [data-peca="regime"] .mg-folha {
+  visibility: visible;
+}
+
+#fiscalizacao:checked ~ [data-peca="fiscalizacao"] .mg-marca,
+#financeiro:checked ~ [data-peca="financeiro"] .mg-marca,
+#regime:checked ~ [data-peca="regime"] .mg-marca {
+  background-size: 100% 88%;
+}
+
+#os-tres:focus-visible ~ .mg-peca,
+#fiscalizacao:focus-visible ~ [data-peca="fiscalizacao"],
+#financeiro:focus-visible ~ [data-peca="financeiro"],
+#regime:focus-visible ~ [data-peca="regime"] {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mg-perguntas-lista [open] > .mg-folha {
-    animation: mg-desce 0.35s cubic-bezier(0.2, 0, 0.1, 1);
+  .mg-peca {
+    transition:
+      top 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      left 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      width 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      height 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      transform 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .mg-marca {
+    transition: background-size 0.4s 0.35s cubic-bezier(0.3, 0, 0.15, 1);
   }
 }
 
-@keyframes mg-desce {
-  from {
-    transform: translateY(-14px);
+@media (max-width: 359px) {
+  .mg-folha .mg-botao {
+    padding-inline: 12px 18px;
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 360px) {
+  .mg-cena {
+    --folha-a: 524px;
+  }
+}
+
+@media (min-width: 390px) {
+  .mg-cena {
+    --folha-a: 500px;
   }
 }
 
@@ -466,11 +648,9 @@
   position: relative;
   overflow: hidden;
   overflow: clip;
-  background: var(--grafite);
-  color: #fff;
+  background: var(--papel);
 }
 
-.mg-servicos :where(a, summary):focus-visible,
 .mg-rodape :where(a):focus-visible {
   outline-color: var(--amarelo);
 }
@@ -481,7 +661,7 @@
   left: max(20px, calc((100vw - 1248px) / 2 + 40px));
   width: 44px;
   height: 22px;
-  background: var(--papel);
+  background: var(--grafite);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   content: "";
 }
@@ -496,7 +676,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid #6d6d69;
+  border-bottom: 1px solid #a9a9a3;
 }
 
 .mg-servicos-nome {
@@ -510,7 +690,6 @@
   flex: none;
   align-items: center;
   gap: 8px;
-  color: var(--amarelo);
   font-weight: 600;
 }
 
@@ -519,8 +698,8 @@
   height: 22px;
 }
 
-.mg-servicos-lista a:hover .mg-servicos-nome {
-  color: var(--amarelo);
+.mg-servicos-lista a:hover {
+  background: var(--amarelo);
 }
 
 .mg-areas {
@@ -549,7 +728,6 @@
 
 .mg-areas h3 {
   margin-bottom: 8px;
-  color: var(--amarelo);
   font-size: 18px;
   font-weight: 600;
 }
@@ -561,7 +739,11 @@
 /* Clientes */
 
 .mg-clientes {
-  background: var(--papel);
+  background: var(--amarelo);
+}
+
+.mg-clientes .mg-texto {
+  color: inherit;
 }
 
 .mg-duas {
@@ -589,7 +771,7 @@
   justify-content: space-between;
   gap: 2px 16px;
   padding-block: 10px;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--grafite);
 }
 
 .mg-setores a:hover {
@@ -888,8 +1070,7 @@
     padding-block: 40px 48px;
   }
 
-  .mg-topo-lugar,
-  .mg-sobre {
+  .mg-topo-lugar {
     font-size: 21px;
   }
 
@@ -930,47 +1111,78 @@
     margin: 0;
   }
 
-  .mg-perguntas-lista {
-    margin-top: 40px;
+  .mg-diferenciais {
+    padding-block: 60px 72px;
   }
 
-  .mg-perguntas-lista summary {
-    grid-template-columns: 34px 1fr;
-    gap: 24px;
-    padding-block: 28px;
+  .mg-diferenciais-dica {
+    font-size: 21px;
   }
 
-  .mg-perguntas-lista h3 {
-    font-size: clamp(32px, 3vw, 40px);
-    line-height: 1.18;
+  .mg-cena {
+    --d: clamp(350px, min(36vw, 60svh), 450px);
+    --d-menor: clamp(214px, 24vw, 290px);
+    --folha-l: 57%;
+    --folha-a: 452px;
+    --alto: max(var(--folha-a), calc(var(--d) * 1.205));
+    width: calc(100% - 64px);
+    margin-top: 28px;
   }
 
-  .mg-pino {
-    width: 26px;
-    height: 26px;
-    margin: 9px 4px 0;
-    border-width: 4px;
+  .mg-peca[data-peca] {
+    --y: calc(50% - var(--d) * 0.1025);
+  }
+
+  .mg-peca[data-peca="fiscalizacao"] {
+    --x: calc(50% - var(--d) * 0.83);
+  }
+
+  .mg-peca[data-peca="financeiro"] {
+    --x: 50%;
+    --y: calc(50% + var(--d) * 0.1025);
+  }
+
+  .mg-peca[data-peca="regime"] {
+    --x: calc(50% + var(--d) * 0.83);
+  }
+
+  .mg-cena > #fiscalizacao:checked ~ .mg-peca[data-peca="financeiro"],
+  .mg-cena > #financeiro:checked ~ .mg-peca[data-peca="fiscalizacao"],
+  .mg-cena > #regime:checked ~ .mg-peca[data-peca="fiscalizacao"] {
+    --x: calc(80% - var(--d-menor) * 0.26);
+    --y: calc(50% - var(--d-menor) * 0.26);
+  }
+
+  .mg-cena > #fiscalizacao:checked ~ .mg-peca[data-peca="regime"],
+  .mg-cena > #financeiro:checked ~ .mg-peca[data-peca="regime"],
+  .mg-cena > #regime:checked ~ .mg-peca[data-peca="financeiro"] {
+    --x: calc(80% + var(--d-menor) * 0.26);
+    --y: calc(50% + var(--d-menor) * 0.26);
+  }
+
+  .mg-cena > #fiscalizacao:checked ~ .mg-peca[data-peca="fiscalizacao"],
+  .mg-cena > #financeiro:checked ~ .mg-peca[data-peca="financeiro"],
+  .mg-cena > #regime:checked ~ .mg-peca[data-peca="regime"] {
+    --x: 28.5%;
+    --y: 50%;
   }
 
   .mg-folha {
-    --dobra: 48px;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 56px;
-    margin: 0 0 40px 58px;
-    padding: 36px 40px 40px;
+    padding: 34px 40px;
   }
 
-  .mg-folha h4 {
-    font-size: 18px;
+  .mg-folha h3 {
+    font-size: 20px;
+  }
+
+  .mg-folha-pergunta {
+    margin-top: 16px;
+    font-size: clamp(30px, 2.8vw, 37px);
+    line-height: 1.2;
   }
 
   .mg-folha-resposta {
-    font-size: 25px;
-    line-height: 1.32;
-  }
-
-  .mg-folha-acao {
-    padding-right: 24px;
+    font-size: 21px;
   }
 
   .mg-servicos-lista {
@@ -1044,6 +1256,14 @@
     flex: none;
   }
 
+  .mg-cena {
+    scroll-margin-top: 100px;
+  }
+
+  .mg-menu-acao {
+    display: flex;
+  }
+
   .mg-menu-aberto {
     margin-left: auto;
   }
@@ -1076,16 +1296,11 @@
     font-size: 17px;
   }
 
-  .mg-perguntas,
+  .mg-diferenciais,
   .mg-servicos,
   .mg-clientes,
-  .mg-contato,
-  .mg-perguntas-lista > details {
+  .mg-contato {
     scroll-margin-top: 80px;
-  }
-
-  .mg-perguntas-lista > details {
-    scroll-margin-top: 104px;
   }
 
   .mg-barra {

@@ -2,19 +2,32 @@
 
 import { useEffect } from "react";
 
-/** Abre a pergunta quando o endereço termina em #fiscalizacao, #financeiro ou #regime. */
+/**
+ * Abre a folha certa quando o endereço termina em #fiscalizacao, #financeiro
+ * ou #regime, e traz a folha para a tela quando ela abre fora da vista.
+ */
 const AbrirPeloEndereco = () => {
   useEffect(() => {
+    const cena = document.querySelector(".mg-cena");
+
     const abrir = () => {
-      const alvo = document.getElementById(window.location.hash.slice(1));
-      if (alvo instanceof HTMLDetailsElement) {
-        alvo.open = true;
-        alvo.scrollIntoView();
-      }
+      const opcao = document.getElementById(window.location.hash.slice(1));
+      if (opcao?.name !== "diferencial") return;
+      opcao.checked = true;
+      cena.scrollIntoView();
     };
+
+    const mostrar = () => {
+      if (cena.getBoundingClientRect().top < 0) cena.scrollIntoView();
+    };
+
     abrir();
     window.addEventListener("hashchange", abrir);
-    return () => window.removeEventListener("hashchange", abrir);
+    cena.addEventListener("change", mostrar);
+    return () => {
+      window.removeEventListener("hashchange", abrir);
+      cena.removeEventListener("change", mostrar);
+    };
   }, []);
 
   return null;

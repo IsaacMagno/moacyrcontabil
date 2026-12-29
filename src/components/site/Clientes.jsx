@@ -15,7 +15,7 @@ const Clientes = () => (
           Entre na área do cliente ou fale direto com o setor.
         </p>
         <a
-          className="mg-botao mg-botao-amarelo"
+          className="mg-botao mg-botao-escuro"
           href={empresa.areaDoCliente}
           target="_blank"
           rel="noopener noreferrer"

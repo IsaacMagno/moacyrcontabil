@@ -1,7 +1,7 @@
 import BoletinsSection from "./boletinsSection";
 import Clientes from "@/components/site/Clientes";
 import Contato from "@/components/site/Contato";
-import Perguntas from "@/components/site/Perguntas";
+import Diferenciais from "@/components/site/Diferenciais";
 import Servicos from "@/components/site/Servicos";
 import Topo from "@/components/site/Topo";
 import { metadataInicial } from "@/helpers/metadata";
@@ -16,7 +16,7 @@ export default function Inicio() {
     <>
       <div className="mg">
         <Topo />
-        <Perguntas />
+        <Diferenciais />
         <Servicos />
       </div>
       <div className="site-wrap">

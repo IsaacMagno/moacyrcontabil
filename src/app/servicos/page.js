@@ -1,5 +1,5 @@
 import Cabecalho from "@/components/site/Cabecalho";
-import Perguntas from "@/components/site/Perguntas";
+import Diferenciais from "@/components/site/Diferenciais";
 import Servicos from "@/components/site/Servicos";
 import { metadataServices } from "@/helpers/metadata";
 
@@ -9,7 +9,7 @@ export default function PaginaServicos() {
   return (
     <div className="mg">
       <Cabecalho titulo="Serviços" />
-      <Perguntas />
+      <Diferenciais />
       <Servicos />
     </div>
   );

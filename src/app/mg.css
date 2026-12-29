@@ -872,6 +872,10 @@
     --letra: clamp(48px, min(5.6vw, 11.4svh), 86px);
   }
 
+  .mg-topo-menor {
+    --escala: 0.84;
+  }
+
   .mg-topo-grade {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -891,7 +895,7 @@
 
   .mg-topo h1 {
     margin-top: 14px;
-    font-size: var(--letra);
+    font-size: calc(var(--letra) * var(--escala, 1));
     text-wrap: initial;
   }
 

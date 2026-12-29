@@ -13,7 +13,12 @@ export const TITULOS = {
       "A gente analisa e mostra em um relatório. São 60 anos cuidando de empresas.",
   },
   sessentaAnos: {
-    linhas: ["60 anos de", "contabilidade.", "E a sua dúvida?"],
+    linhas: [
+      "60 anos de contabilidade",
+      "em Pedreira. Qual é a",
+      "sua dúvida hoje?",
+    ],
+    menor: true,
     apoio:
       "Pergunte sobre fiscalização, dinheiro da empresa ou regime tributário.",
   },

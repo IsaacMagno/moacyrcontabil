@@ -3,10 +3,13 @@ import BotaoWhats from "./BotaoWhats";
 import Losango from "./Losango";
 
 const Topo = () => {
-  const { linhas, apoio } = TITULOS[TITULO_ATIVO];
+  const { linhas, apoio, menor } = TITULOS[TITULO_ATIVO];
 
   return (
-    <section className="mg-topo" aria-labelledby="titulo-topo">
+    <section
+      className={menor ? "mg-topo mg-topo-menor" : "mg-topo"}
+      aria-labelledby="titulo-topo"
+    >
       <div className="mg-largura mg-topo-grade">
         <div className="mg-topo-texto">
           <p className="mg-topo-lugar">Contabilidade em Pedreira, SP</p>

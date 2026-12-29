@@ -3,25 +3,14 @@
  * mudam só aqui.
  */
 
-/** Título do topo: "fiscalizacao" ou "sessentaAnos". */
-export const TITULO_ATIVO = "fiscalizacao";
-
-export const TITULOS = {
-  fiscalizacao: {
-    linhas: ["O que a fiscalização", "veria na sua", "empresa hoje?"],
-    apoio:
-      "A gente analisa e mostra em um relatório. São 60 anos cuidando de empresas.",
-  },
-  sessentaAnos: {
-    linhas: [
-      "60 anos de contabilidade",
-      "em Pedreira. Qual é a",
-      "sua dúvida hoje?",
-    ],
-    menor: true,
-    apoio:
-      "Pergunte sobre fiscalização, dinheiro da empresa ou regime tributário.",
-  },
+/** Título do topo: cada frase quebra em bloco, para a quebra seguir o sentido. */
+export const topo = {
+  frases: [
+    ["60 anos de contabilidade", "em Pedreira."],
+    ["Qual é a sua dúvida hoje?"],
+  ],
+  apoio:
+    "Pergunte sobre fiscalização, dinheiro da empresa ou regime tributário.",
 };
 
 /**
@@ -57,7 +46,7 @@ export const empresa = {
   facebook: "https://www.facebook.com/moacyrcontabil/",
   mapa: "https://www.google.com/maps?q=Gasparini+Contabilidade+Ltda,+Rua+Cezira+de+Queiroz,+474,+Pedreira+-+SP&z=16&hl=pt-BR&output=embed",
   rota: "https://www.google.com/maps/dir/?api=1&destination=Gasparini+Contabilidade+Ltda,+Rua+Cezira+de+Queiroz,+474,+Pedreira+-+SP",
-  /** Aguardando o cliente. Vazio não aparece no site. */
+  /** O cliente preferiu não divulgar. Vazio não aparece no site. */
   crc: null,
 };
 
@@ -77,9 +66,9 @@ export const diferenciais = [
     linhas: ["Prevenção", "do Risco de", "Fiscalização"],
     curta: ["Algo chama a", "atenção do Fisco?"],
     resposta:
-      "Apresentamos um relatório com as irregularidades da sua empresa que podem chamar a atenção da fiscalização.",
+      "Um relatório só para clientes do escritório, com as irregularidades da empresa que podem chamar a atenção da fiscalização.",
     mensagem:
-      "Olá! Vim pelo site. Quero saber se a minha empresa tem algo que chame a atenção da fiscalização. Como funciona o relatório?",
+      "Olá! Vim pelo site. Quero ser cliente e ter o relatório sobre os riscos de fiscalização da minha empresa. Como funciona?",
   },
   {
     id: "financeiro",

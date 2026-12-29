@@ -1,6 +1,6 @@
 /**
- * O símbolo do logo em tamanho grande: o losango claro vira uma janela para o
- * relatório, e a pupila escura é a lente que marca uma das linhas.
+ * O símbolo do logo em tamanho grande: o losango claro vira uma lista de
+ * assuntos, e a pupila escura é a dúvida que para em um deles.
  * As linhas são áreas de trabalho do escritório, sem nenhum dado.
  */
 const LINHAS = [

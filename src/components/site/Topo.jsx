@@ -1,28 +1,28 @@
-import { TITULO_ATIVO, TITULOS } from "@/helpers/empresa";
+import { topo } from "@/helpers/empresa";
 import BotaoWhats from "./BotaoWhats";
 import Losango from "./Losango";
 
 const Topo = () => {
-  const { linhas, apoio, menor } = TITULOS[TITULO_ATIVO];
+  const { frases, apoio } = topo;
 
   return (
-    <section
-      className={menor ? "mg-topo mg-topo-menor" : "mg-topo"}
-      aria-labelledby="titulo-topo"
-    >
+    <section className="mg-topo" aria-labelledby="titulo-topo">
       <div className="mg-largura mg-topo-grade">
         <div className="mg-topo-texto">
-          <p className="mg-topo-lugar">Contabilidade em Pedreira, SP</p>
           <h1 id="titulo-topo">
-            {linhas.map((linha) => (
-              <span key={linha}>{linha} </span>
+            {frases.map((linhas) => (
+              <span key={linhas[0]}>
+                {linhas.map((linha) => (
+                  <span key={linha}>{linha} </span>
+                ))}
+              </span>
             ))}
           </h1>
           <p className="mg-topo-apoio">{apoio}</p>
           <div className="mg-topo-acoes">
             <BotaoWhats data-acao-topo="" />
             <a className="mg-link" href="#servicos">
-              Tenho outra dúvida
+              Ver os três diferenciais
             </a>
           </div>
         </div>

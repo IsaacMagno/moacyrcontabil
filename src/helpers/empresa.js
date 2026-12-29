@@ -88,7 +88,7 @@ export const diferenciais = [
     linhas: ["Planejamento", "Tributário"],
     curta: ["Estou no", "regime certo?"],
     resposta:
-      "Analisamos os regimes tributários para indicar o mais adequado à sua empresa, dentro da lei.",
+      "Analisamos os regimes tributários para indicar o mais adequado à sua empresa.",
     mensagem:
       "Olá! Vim pelo site. Quero saber se a minha empresa está no regime tributário certo. Como funciona a análise?",
   },

@@ -473,8 +473,6 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 24px 20px;
-  /* O canto cortado deixa ver a cor da peça por baixo */
-  background: linear-gradient(-135deg, transparent 52px, #fff 52.5px) no-repeat;
   color: var(--grafite);
   visibility: hidden;
 }
@@ -589,10 +587,12 @@
 .mg-cena > #regime:checked ~ .mg-peca[data-peca="regime"] {
   --x: 50%;
   --y: calc(var(--folha-a) / 2);
-  --fundo: var(--amarelo);
   z-index: 1;
   width: var(--folha-l);
   height: var(--folha-a);
+  /* Papel e canto amarelo na mesma camada: em duas, a de baixo vaza na borda */
+  background: linear-gradient(-135deg, var(--amarelo) 52px, #fff 52.5px)
+    no-repeat;
   transform: translate(-50%, -50%) rotate(0deg);
 }
 
@@ -852,6 +852,12 @@
   display: grid;
   gap: 18px;
   margin-top: 16px;
+}
+
+/* Quem navega pelo teclado não perde o foco atrás da barra ou do menu fixo */
+.mg :is(a, button, summary),
+.mg-campo :is(input, select, textarea) {
+  scroll-margin-block: 96px;
 }
 
 .mg-campo label {
@@ -1238,6 +1244,14 @@
 
   .mg-cabecalho p {
     font-size: 20px;
+  }
+}
+
+/* Entre 900 e 1023 o apoio mais estreito deixa a lente inteira na tela */
+
+@media (min-width: 900px) and (max-width: 1023px) {
+  .mg-topo-apoio {
+    max-width: 450px;
   }
 }
 

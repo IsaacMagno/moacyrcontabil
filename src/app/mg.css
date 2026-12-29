@@ -76,18 +76,23 @@
   justify-content: center;
   gap: 10px;
   padding: 12px 26px 12px 20px;
-  background: linear-gradient(
-      -45deg,
-      transparent var(--corte),
-      var(--fundo) calc(var(--corte) + 0.5px)
-    )
-    no-repeat;
   color: var(--cor);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+}
+
+/* button.mg-botao: o reset do Tailwind apaga o fundo de [type="submit"] com a mesma força de uma classe. */
+.mg-botao,
+button.mg-botao {
+  background: linear-gradient(
+      -45deg,
+      transparent var(--corte),
+      var(--fundo) calc(var(--corte) + 0.5px)
+    )
+    no-repeat;
 }
 
 .mg-botao-escuro:hover {

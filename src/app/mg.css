@@ -1243,7 +1243,10 @@
     font-size: 18px;
   }
 
-  .mg-setores-nome,
+  .mg-setores-nome {
+    font-size: 28px;
+  }
+
   .mg-onde {
     grid-template-columns: 1.1fr 1fr;
     gap: 56px;

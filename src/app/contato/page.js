@@ -1,15 +1,16 @@
-import BannerContactSection from "./bannerContactSection";
-import ContactDoubtSection from "./contactDoubtSection";
-import LocationSection from "./locationSection";
-import { metadataContact } from "../../helpers/metadata";
+import Cabecalho from "@/components/site/Cabecalho";
+import Clientes from "@/components/site/Clientes";
+import Contato from "@/components/site/Contato";
+import { metadataContact } from "@/helpers/metadata";
 
 export const metadata = metadataContact;
-export default function Contato() {
+
+export default function PaginaContato() {
   return (
-    <main className="h-full">
-      <BannerContactSection />
-      <ContactDoubtSection />
-      <LocationSection />
-    </main>
+    <div className="mg">
+      <Cabecalho titulo="Contato" />
+      <Contato />
+      <Clientes />
+    </div>
   );
 }

@@ -1,15 +1,23 @@
 import { EmailTemplate } from "@/components/emailTemplate";
+import { ehPrevia } from "@/helpers/previa";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 export const runtime = "nodejs";
 
 export async function POST(req) {
+  if (ehPrevia(req.headers.get("host"), process.env.VERCEL_ENV)) {
+    return NextResponse.json(
+      { error: "Esta é uma prévia do site: o envio está desligado aqui." },
+      { status: 403 },
+    );
+  }
+
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) {
     return NextResponse.json(
       { error: "RESEND_API_KEY não configurada." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
@@ -23,6 +31,7 @@ export async function POST(req) {
     const phone = data.get("phone")?.toString() || "";
     const message = data.get("message")?.toString() || "";
     const agree = data.get("agree")?.toString() === "true";
+    const address = data.get("address")?.toString() || "";
     const city = data.get("city")?.toString() || "";
     const maritalStatus = data.get("maritalStatus")?.toString() || "";
     const age = data.get("age")?.toString() || "";
@@ -38,7 +47,7 @@ export async function POST(req) {
     if (!email || !name || !phone) {
       return NextResponse.json(
         { error: "Campos obrigatórios ausentes." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -46,7 +55,7 @@ export async function POST(req) {
       if (!(file instanceof File) || file.size === 0) {
         return NextResponse.json(
           { error: "Currículo em PDF é obrigatório." },
-          { status: 400 }
+          { status: 400 },
         );
       }
     }
@@ -72,6 +81,7 @@ export async function POST(req) {
         message,
         agree,
         emailType,
+        address,
         city,
         maritalStatus,
         age,
@@ -105,13 +115,16 @@ export async function POST(req) {
       console.error(sendError);
       return NextResponse.json(
         { error: sendError.message || "Erro ao enviar e-mail." },
-        { status: 502 }
+        { status: 502 },
       );
     }
 
     return NextResponse.json(sentData ?? { ok: true });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Erro ao enviar o e-mail" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Erro ao enviar o e-mail" },
+      { status: 500 },
+    );
   }
 }

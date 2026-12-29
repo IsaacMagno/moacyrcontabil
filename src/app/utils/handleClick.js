@@ -1,96 +1,77 @@
 import { validateEmail } from "./validateEmail";
 
+/** A Vercel recusa envios acima de 4,5 MB. */
+const MAX_PDF = 4 * 1024 * 1024;
+
+/** Campos que podem ir vazios. */
+const OPCIONAIS = ["agree"];
+
+const erroDeEnvio =
+  "Não foi possível enviar agora. Tente de novo ou ligue para (19) 3893-2236.";
+
+const achaProblema = (formData, defaultData) => {
+  const { file } = formData;
+  if ("file" in defaultData) {
+    if (!(file instanceof File) || file.size === 0) {
+      return "Anexe o currículo em PDF.";
+    }
+    if (file.size > MAX_PDF) {
+      return "O PDF precisa ter até 4 MB.";
+    }
+  }
+
+  const vazio = Object.keys(defaultData).some(
+    (nome) =>
+      nome !== "file" &&
+      !OPCIONAIS.includes(nome) &&
+      !String(formData[nome] ?? "").trim(),
+  );
+  if (vazio) return "Preencha todos os campos.";
+  if (!validateEmail(formData.email)) return "Confira o e-mail.";
+  return "";
+};
+
+/** Confere e envia o formulário. Devolve true quando o e-mail saiu. */
 export const handleClick = async (
   formData,
   setFormData,
   setError,
   defaultData,
   emailType,
-  options = {}
 ) => {
-  const requireMessage =
-    typeof options.requireMessage === "boolean"
-      ? options.requireMessage
-      : emailType === "Contact";
-
-  const requiredFields = Object.keys(defaultData);
-  const isFormValid = requiredFields.every((field) => {
-    if (field === "message") {
-      if (emailType !== "Contact" || !requireMessage) {
-        return true;
-      }
-      const msg = formData.message;
-      return typeof msg === "string" && msg.trim() !== "";
-    }
-    if (field === "agree") {
-      return formData.agree === true;
-    }
-    const value = formData[field];
-    if (field === "file") {
-      return value instanceof File && value.size > 0;
-    }
-    return (
-      value !== undefined && value !== null && value !== ""
-    );
-  });
-  const isValidEmail = validateEmail(formData.email);
-
-  if (!isFormValid || !isValidEmail) {
-    setError((prevError) => ({
-      ...prevError,
-      fields:
-        emailType === "Resume" && !(formData.file instanceof File)
-          ? "Anexe um currículo em PDF."
-          : emailType === "Contact" && formData.agree !== true
-            ? "É necessário aceitar os termos para enviar."
-            : "Por favor, preencha todos os campos corretamente.",
-    }));
-    return;
+  const problema = achaProblema(formData, defaultData);
+  if (problema) {
+    setError((antes) => ({ ...antes, fields: problema }));
+    return false;
   }
 
-  const formDataToSend = new FormData();
-  Object.entries(formData).forEach(([key, value]) => {
-    if (value === undefined || value === null) return;
-
-    if (key === "file" && value instanceof File) {
-      formDataToSend.append(key, value);
-      return;
-    }
-
-    formDataToSend.append(key, String(value));
+  const corpo = new FormData();
+  Object.keys(defaultData).forEach((nome) => {
+    const valor = formData[nome];
+    corpo.append(nome, valor instanceof File ? valor : String(valor));
   });
-
-  formDataToSend.append("emailType", emailType);
+  corpo.append("emailType", emailType);
 
   try {
-    const response = await fetch("/api/send", {
-      method: "POST",
-      body: formDataToSend,
-    });
-
-    if (!response.ok) {
-      let detail = "Falha ao enviar formulário.";
-      try {
-        const body = await response.json();
-        if (body?.error) detail = body.error;
-      } catch {
-        /* ignore */
-      }
-      throw new Error(detail);
+    const resposta = await fetch("/api/send", { method: "POST", body: corpo });
+    if (!resposta.ok) {
+      const detalhe = await resposta.json().catch(() => null);
+      console.error("Erro ao enviar formulário:", resposta.status, detalhe);
+      setError((antes) => ({
+        ...antes,
+        fields:
+          resposta.status === 403 && detalhe?.error
+            ? detalhe.error
+            : erroDeEnvio,
+      }));
+      return false;
     }
-
     setFormData(defaultData);
     setError({ email: "", fields: "" });
+    return true;
   } catch (error) {
     console.error("Erro ao enviar formulário:", error);
-    const msg =
-      error instanceof Error ? error.message : String(error);
-    setError((prevError) => ({
-      ...prevError,
-      fields:
-        msg.length > 0 && msg !== "Error"
-          ? msg
-          : "Não foi possível enviar agora. Tente novamente em instantes.",
-    }));
+    setError((antes) => ({ ...antes, fields: erroDeEnvio }));
+    return false;
   }
 };

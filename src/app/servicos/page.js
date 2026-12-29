@@ -1,20 +1,16 @@
-import BannerServicesSection from "./bannerServicesSection";
-import DreamSection from "@/components/commum-sections/dreamSection";
-import ReasonsSection from "./reasonsSection";
-import { metadataServices } from "../../helpers/metadata";
-import InfoSection from "@/components/layout/infoSection";
+import Cabecalho from "@/components/site/Cabecalho";
+import Diferenciais from "@/components/site/Diferenciais";
+import Servicos from "@/components/site/Servicos";
+import { metadataServices } from "@/helpers/metadata";
 
 export const metadata = metadataServices;
 
-export default function Servicos() {
+export default function PaginaServicos() {
   return (
-    <main className="h-full bg-[#E9E9E9]">
-      <BannerServicesSection />
-      <div className="site-wrap">
-        <InfoSection />
-      </div>
-      <DreamSection />
-      <ReasonsSection />
-    </main>
+    <div className="mg">
+      <Cabecalho titulo="Serviços" />
+      <Diferenciais />
+      <Servicos />
+    </div>
   );
 }

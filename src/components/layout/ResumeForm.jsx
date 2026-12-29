@@ -1,194 +1,119 @@
 "use client";
 
-import { useState } from "react";
-import Input from "./Input";
-import Textarea from "./Textarea";
-import Dropdown from "./Dropdown";
-import { validateEmail } from "@/app/utils/validateEmail";
-import FileButton from "./FileButton";
-import { handleClick } from "@/app/utils/handleClick";
-import Button from "./Button";
+import { useEffect, useRef } from "react";
+import Campo from "@/components/site/Campo";
+import EnviarFormulario from "@/components/site/EnviarFormulario";
+import { useFormulario } from "@/components/site/useFormulario";
+import { PEDIR_DADOS_FAMILIARES } from "@/helpers/empresa";
+
+const CARGOS = ["Trabalhista", "Fiscal", "Contábil", "Auxiliar"];
+
+const VAZIO = {
+  name: "",
+  phone: "",
+  email: "",
+  address: "",
+  city: "",
+  ...(PEDIR_DADOS_FAMILIARES
+    ? { maritalStatus: "", age: "", numberChildren: "" }
+    : {}),
+  technicalFormation: "",
+  higherEducation: "",
+  practicesComment: "",
+  role: "",
+  about: "",
+  file: null,
+};
 
 const ResumeForm = () => {
-  const values = ["Trabalhista", "Fiscal", "Contábil", "Auxiliar"];
-  const defaultData = {
-    email: "",
-    name: "",
-    address: "",
-    city: "",
-    maritalStatus: "",
-    age: "",
-    numberChildren: "",
-    phone: "",
-    technicalFormation: "",
-    higherEducation: "",
-    practicesComment: "",
-    role: "",
-    about: "",
-    file: null,
-  };
+  const arquivoRef = useRef(null);
+  const { dados, setDados, erro, situacao, conferirEmail, enviar, campo } =
+    useFormulario(VAZIO, "Resume");
 
-  const emailType = "Resume";
-  const [formData, setFormData] = useState(defaultData);
-  const [error, setError] = useState({
-    email: "",
-    fields: "",
-  });
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-
-    if (name === "email") {
-      const isValidEmail = validateEmail(value);
-      setError((prevError) => ({
-        ...prevError,
-        email: isValidEmail ? "" : "Por favor, insira um e-mail válido.",
-      }));
-    }
-  };
-
-  const handleFileChange = (file) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      file: file,
-    }));
-  };
+  // Depois do envio o estado volta vazio, e o campo de arquivo acompanha.
+  useEffect(() => {
+    if (!dados.file && arquivoRef.current) arquivoRef.current.value = "";
+  }, [dados.file]);
 
   return (
-    <form className="flex flex-col gap-4 rounded-lg bg-[#323231] lmd:w-full">
-      <section className="flex w-full flex-col items-center gap-1.5 text-center lg:items-start lg:text-left">
-        <p className="text-white">Currículo (formato.pdf)</p>
-        <FileButton onChange={handleFileChange} />
-      </section>
-      <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
-        <section className="flex w-full flex-col gap-4 text-center lg:text-left">
-          <p className="mb-[-1rem] text-white">Dados pessoais:</p>
-          <small className="mt-[-0.5rem] text-white">
-            (Todos campos são obrigatórios.)
-          </small>
-          <Input
-            name="name"
-            value={formData.name}
-            type="text"
-            placeholder="Nome"
-            onChange={handleChange}
+    <form className="mg-formulario" onSubmit={enviar} noValidate>
+      <h2 className="mg-h3 mg-campo-largo">Seus dados</h2>
+      <Campo rotulo="Nome" autoComplete="name" {...campo("name")} />
+      <Campo rotulo="Telefone com DDD" tipo="tel" {...campo("phone")} />
+      <Campo
+        rotulo="E-mail"
+        tipo="email"
+        autoComplete="email"
+        largo
+        erro={erro.email}
+        onBlur={conferirEmail}
+        {...campo("email")}
+      />
+      <Campo
+        rotulo="Endereço"
+        autoComplete="street-address"
+        {...campo("address")}
+      />
+      <Campo rotulo="Cidade" autoComplete="address-level2" {...campo("city")} />
+      {PEDIR_DADOS_FAMILIARES ? (
+        <>
+          <Campo rotulo="Estado civil" {...campo("maritalStatus")} />
+          <Campo rotulo="Idade" tipo="number" min="0" {...campo("age")} />
+          <Campo
+            rotulo="Número de filhos"
+            tipo="number"
+            min="0"
+            {...campo("numberChildren")}
           />
-          <Textarea
-            name="address"
-            value={formData.address}
-            type="email"
-            placeholder="Endereço"
-            onChange={handleChange}
-          />
-          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input
-              name="city"
-              value={formData.city}
-              type="text"
-              placeholder="Cidade"
-              onChange={handleChange}
-            />
-            <Input
-              name="maritalStatus"
-              value={formData.maritalStatus}
-              type="text"
-              placeholder="Estado Civil"
-              onChange={handleChange}
-            />
-            <Input
-              name="age"
-              value={formData.age}
-              type="number"
-              placeholder="Idade"
-              onChange={handleChange}
-            />
-            <Input
-              name="numberChildren"
-              value={formData.numberChildren}
-              type="number"
-              placeholder="Número de Filhos"
-              onChange={handleChange}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Input
-              name="email"
-              value={formData.email}
-              type="email"
-              placeholder="Email"
-              onChange={handleChange}
-            />
-            <small className="text-red-400 mb-[-0.5rem]">{error.email}</small>
-          </div>
+        </>
+      ) : null}
 
-          <div className="w-full sm:max-w-xs">
-            <Input
-              name="phone"
-              value={formData.phone}
-              type="tel"
-              placeholder="(xx) x xxxx xxxx"
-              onChange={handleChange}
-            />
-          </div>
-        </section>
-        <section className="flex w-full flex-col gap-4 text-center lg:text-left">
-          <p className="mb-[-1rem] text-white">Informações técnicas:</p>
-          <Textarea
-            name="technicalFormation"
-            value={formData.technicalFormation}
-            type="text"
-            placeholder="Formação Técnica"
-            onChange={handleChange}
-          />
-          <Textarea
-            name="higherEducation"
-            value={formData.higherEducation}
-            type="text"
-            placeholder="Formação Superior"
-            onChange={handleChange}
-          />
-          <Textarea
-            name="practicesComment"
-            value={formData.practicesComment}
-            type="text"
-            placeholder="Comentário de suas práticas"
-            onChange={handleChange}
-          />
-          <label htmlFor="role" className="w-full sm:max-w-xs" aria-label="Cargo pretendido">
-            <Dropdown
-              name={"role"}
-              value={formData.role}
-              type="email"
-              placeholder="Cargo pretendido"
-              values={values}
-              onChange={handleChange}
-            />
-          </label>
-          <Textarea
-            name="about"
-            value={formData.about}
-            type="text"
-            placeholder="Mais sobre o cargo pretendido"
-            onChange={handleChange}
-          />
-        </section>
+      <h2 className="mg-h3 mg-campo-largo">Experiência</h2>
+      <div className="mg-campo mg-campo-largo">
+        <label htmlFor="campo-role">Área que você quer</label>
+        <select id="campo-role" {...campo("role")}>
+          <option value="" disabled>
+            Escolha uma área
+          </option>
+          {CARGOS.map((cargo) => (
+            <option key={cargo}>{cargo}</option>
+          ))}
+        </select>
       </div>
-      <div className="flex flex-col items-center gap-1.5 text-center lg:items-start lg:text-left">
-        <div className="w-full lg:w-auto">
-          <Button
-            name="Enviar informações"
-            onClick={() =>
-              handleClick(formData, setFormData, setError, defaultData, emailType)
-            }
-            hasBorder
-          />
-        </div>
-        <small className="text-red-400">{error.fields}</small>
+      <Campo
+        rotulo="Formação técnica"
+        tipo="area"
+        {...campo("technicalFormation")}
+      />
+      <Campo
+        rotulo="Formação superior"
+        tipo="area"
+        {...campo("higherEducation")}
+      />
+      <Campo
+        rotulo="O que você já fez na área"
+        tipo="area"
+        {...campo("practicesComment")}
+      />
+      <Campo rotulo="Por que essa área" tipo="area" {...campo("about")} />
+      <div className="mg-campo mg-campo-largo">
+        <label htmlFor="campo-file">Currículo em PDF, até 4 MB</label>
+        <input
+          ref={arquivoRef}
+          id="campo-file"
+          type="file"
+          accept=".pdf,application/pdf"
+          onChange={(e) =>
+            setDados((antes) => ({ ...antes, file: e.target.files[0] ?? null }))
+          }
+        />
       </div>
+      <EnviarFormulario
+        nome="Enviar currículo"
+        situacao={situacao}
+        erro={erro.fields}
+        sucesso="Currículo enviado."
+      />
     </form>
   );
 };

@@ -32,13 +32,7 @@ const Losango = () => (
     <path className="mg-losango-sombra" d="M330 30 630 330 330 630 30 330Z" />
     <path className="mg-losango-folha" d="M300 0 600 300 300 600 0 300Z" />
     <g clipPath="url(#mg-janela)">
-      <rect
-        className="mg-losango-faixa"
-        x="0"
-        y={PRIMEIRA - ALTURA / 2}
-        width="600"
-        height={ALTURA}
-      />
+      <rect className="mg-losango-faixa" y={PRIMEIRA - 20} height="40" />
       {LINHAS.map((texto, i) => {
         const y = PRIMEIRA + i * ALTURA;
         const meia = Math.min(y, 600 - y) - ALTURA / 2;

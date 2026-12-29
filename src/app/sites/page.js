@@ -145,7 +145,7 @@ export default function LinksUteis() {
     <div className="mg">
       <Cabecalho
         titulo="Links úteis e certidões"
-        apoio="Os endereços que mais se usa no dia a dia da empresa. Todos abrem em outra aba."
+        apoio="Os endereços que a sua empresa mais usa no dia a dia. Todos abrem em outra aba."
       />
       <div className="mg-largura mg-secao mg-duas">
         <Lista titulo="Certidões" itens={CND} />

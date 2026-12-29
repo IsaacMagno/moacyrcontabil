@@ -16,6 +16,7 @@
   font-size: 16px;
   line-height: 1.5;
   text-align: left;
+  overflow-wrap: break-word;
 }
 
 .mg
@@ -43,7 +44,7 @@
 }
 
 .mg-h2 {
-  max-width: 18ch;
+  max-width: 26ch;
   font-size: 31px;
   font-weight: 700;
   line-height: 1.08;
@@ -242,19 +243,24 @@
 
 .mg-topo-desenho {
   position: relative;
-  height: clamp(140px, 42vw, 300px);
-  margin-top: 8px;
+  /* Corta o desenho na linha que fecha a terceira área do relatório */
+  height: calc(clamp(430px, 124vw, 760px) * 0.394);
+  margin-top: -20px;
+  pointer-events: none;
 }
 
 .mg-losango {
-  --passo: 2;
+  --passo: 1;
+  --faixa-x: 158px;
+  --faixa-largura: 136px;
+  --lado: 392px;
   position: absolute;
   top: 0;
   left: 50%;
   width: clamp(430px, 124vw, 760px);
   max-width: none;
   height: auto;
-  margin-left: calc(clamp(430px, 124vw, 760px) * -0.42);
+  margin-left: calc(clamp(430px, 124vw, 760px) * -0.36);
 }
 
 .mg-losango-sombra {
@@ -293,17 +299,17 @@
 /* A lente desce o relatório uma vez e para na linha marcada */
 
 .mg-losango-faixa {
-  transform: translateY(calc(var(--passo) * 52px));
+  width: var(--faixa-largura);
+  transform: translate(var(--faixa-x), calc(var(--passo) * 52px));
 }
 
 .mg-losango-lente {
-  --lado: 420px;
   transform: translate(var(--lado), calc(var(--passo) * 52px));
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .mg-losango-faixa {
-    animation: mg-faixa 1.1s 0.35s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+    animation: mg-faixa 0.4s 1.1s cubic-bezier(0.3, 0, 0.15, 1) backwards;
   }
 
   .mg-losango-lente {
@@ -313,7 +319,7 @@
 
 @keyframes mg-faixa {
   from {
-    transform: translateY(0);
+    width: 0;
   }
 }
 
@@ -817,6 +823,12 @@
   outline-offset: -5px;
 }
 
+@media (min-width: 440px) {
+  .mg-topo-desenho {
+    margin-top: 12px;
+  }
+}
+
 @media (min-width: 640px) {
   .mg-largura {
     padding-inline: 32px;
@@ -828,7 +840,7 @@
 
   .mg-campo-largo,
   .mg-aceite {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   .mg-rodape-grade {
@@ -872,8 +884,9 @@
     padding-block: 40px 48px;
   }
 
-  .mg-topo-lugar {
-    font-size: 20px;
+  .mg-topo-lugar,
+  .mg-sobre {
+    font-size: 21px;
   }
 
   .mg-topo h1 {
@@ -905,13 +918,12 @@
 
   .mg-losango {
     --passo: 3;
+    --faixa-x: 56px;
+    --faixa-largura: 252px;
+    --lado: 470px;
     left: 0;
     width: calc(var(--letra) * 7.6);
     margin: 0;
-  }
-
-  .mg-losango-lente {
-    --lado: 470px;
   }
 
   .mg-perguntas-lista {
@@ -1023,13 +1035,21 @@
     display: block;
   }
 
+  .mg-menu-aberto,
+  .mg-menu-acao {
+    flex: none;
+  }
+
   .mg-menu-aberto {
     margin-left: auto;
   }
 
   .mg-menu-aberto ul {
     display: flex;
-    gap: 26px;
+  }
+
+  .mg-menu-aberto li + li {
+    margin-left: 26px;
   }
 
   .mg-menu-aberto a {
@@ -1037,6 +1057,7 @@
     min-height: 44px;
     align-items: center;
     font-size: 17px;
+    white-space: nowrap;
   }
 
   .mg-menu-aberto a:hover {

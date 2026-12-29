@@ -504,6 +504,7 @@
   margin-top: 14px;
   font-size: 18px;
   line-height: 1.38;
+  text-wrap: pretty;
 }
 
 .mg-folha-mensagem {
@@ -803,17 +804,26 @@
   background: #fff;
 }
 
-.mg-contato .mg-duas {
-  margin-top: 28px;
-}
-
-.mg-fachada {
+/* No celular a ordem é foto, endereço, mapa e formulário */
+.mg-onde {
   display: grid;
-  gap: 24px;
+  gap: 28px;
   margin-top: 24px;
 }
 
-.mg-fachada img {
+.mg-onde-lado {
+  display: contents;
+}
+
+.mg-onde-mapa {
+  order: 1;
+}
+
+.mg-onde-escrever {
+  order: 2;
+}
+
+.mg-fachada {
   display: block;
   width: 100%;
   height: auto;
@@ -1234,14 +1244,20 @@
   }
 
   .mg-setores-nome,
-  .mg-fachada {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 48px;
-    align-items: end;
+  .mg-onde {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
     margin-top: 32px;
   }
 
-  .mg-fachada img {
+  .mg-onde-lado {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .mg-fachada {
     clip-path: polygon(
       0 0,
       100% 0,
@@ -1251,24 +1267,21 @@
     );
   }
 
-  .mg-endereco strong {
-    font-size: 32px;
-  }
-
-  /* O mapa acompanha a altura do formulário */
-  .mg-onde {
+  /* O mapa ocupa o que sobra ao lado do formulário */
+  .mg-onde-mapa {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .mg-mapa {
-    flex: 1;
-    min-height: 300px;
+  .mg-endereco strong {
+    font-size: clamp(26px, 2.5vw, 32px);
   }
 
-  .mg-contato .mg-duas {
-    margin-top: 40px;
+  .mg-mapa {
+    flex: 1;
+    min-height: 220px;
   }
 
   .mg-cabecalho {
@@ -1292,7 +1305,7 @@
   }
 
   .mg-cena {
-    --folha-a: 492px;
+    --folha-a: 516px;
   }
 }
 

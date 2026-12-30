@@ -28,7 +28,7 @@ export const empresa = {
     cidade: "Pedreira, SP",
     cep: "13920-000",
   },
-  horario: "Segunda a sexta, das 7h às 17h",
+  horario: "Segunda a sexta, das 7h às 16h30",
   email: "atendimento01@moacyrcontabil.com.br",
   telefone: { texto: "(19) 3893-2236", link: "tel:+551938932236" },
   celulares: [
